@@ -1,0 +1,123 @@
+*bluloco.txt*  A fancy and sophisticated colorscheme for Vim
+
+CONTENTS                                                     *bluloco-contents*
+
+    1. Introduction ........................... |bluloco-introduction|
+    2. Installation ........................... |bluloco-installation|
+    3. Usage .................................. |bluloco-usage|
+    4. Configuration .......................... |bluloco-configuration|
+    5. Commands ............................... |bluloco-commands|
+    6. License ................................ |bluloco-license|
+
+==============================================================================
+1. Introduction                                          *bluloco-introduction*
+
+Bluloco is a fancy and sophisticated designer colorscheme for Vim. It features
+comprehensive syntax highlighting with great color consistency and readability.
+There is both a light and dark variant.
+
+This is a Vim9 script port of the popular Neovim colorscheme bluloco.nvim,
+which itself is a port of the Visual Studio Code themes Bluloco Light and
+Bluloco Dark.
+
+==============================================================================
+2. Installation                                          *bluloco-installation*
+
+Using vim-plug: >
+    Plug 'DanBradbury/bluloco.vim'
+<
+
+Using Vundle: >
+    Plugin 'DanBradbury/bluloco.vim'
+<
+
+Using Pathogen: >
+    cd ~/.vim/bundle
+    git clone https://github.com/DanBradbury/bluloco.vim.git
+<
+
+Manual installation:
+    Copy the files to your ~/.vim directory:
+    - colors/bluloco.vim
+    - autoload/bluloco.vim
+
+==============================================================================
+3. Usage                                                        *bluloco-usage*
+
+Enable the colorscheme in your vimrc: >
+
+    " Optional: Configure before loading
+    let g:bluloco_config = {
+      \ 'style': 'auto',
+      \ 'transparent': v:false,
+      \ 'italics': v:false,
+      \ 'terminal': v:true,
+      \ 'guicursor': v:true
+      \ }
+
+    " Load the colorscheme
+    colorscheme bluloco
+
+==============================================================================
+4. Configuration                                        *bluloco-configuration*
+
+Configure bluloco by setting `g:bluloco_config` before loading the
+colorscheme.
+
+*g:bluloco_config*
+
+Available options:
+
+                                                           *bluloco-italics*
+italics~
+    Type: Boolean
+    Default: v:false
+
+    Enables italic text for keywords, comments, and markup attributes.
+
+                                                          *bluloco-terminal*
+terminal~
+    Type: Boolean
+    Default: v:true (if GUI is running), v:false otherwise
+
+    Enables bluloco colors in the integrated terminal. You can omit this
+    setting to have it disabled in terminals and enabled in GUI Vim.
+
+                                                         *bluloco-guicursor*
+guicursor~
+    Type: Boolean
+    Default: v:true
+
+    Sets a colorful cursor that matches the theme. Set to v:false if you
+    want to override cursor settings after loading the theme.
+
+Example configuration: >
+
+    let g:bluloco_config = {
+      \ 'style': 'dark',
+      \ 'transparent': v:true,
+      \ 'italics': v:true,
+      \ 'terminal': v:true,
+      \ 'guicursor': v:true
+      \ }
+
+    colorscheme bluloco
+<
+
+==============================================================================
+5. Commands                                                  *bluloco-commands*
+
+No specific commands are provided. Simply use the standard colorscheme
+command: >
+
+    :colorscheme bluloco
+
+==============================================================================
+6. License                                                    *bluloco-license*
+
+MIT License
+
+Original bluloco.nvim by uloco
+Vim9 conversion by Dan Bradbury
+
+vim:tw=78:ts=8:ft=help:norl:
